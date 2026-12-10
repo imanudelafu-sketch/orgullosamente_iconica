@@ -3,121 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ORGULLOSAMENTE ICÓNICA</title>
+    <title>Orgullosamente Icónica | Ganadora</title>
+    <meta name="description" content="Mayanbrí es la ganadora de Orgullosamente Icónica, de Icónica Drag Virtual.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        :root { --rose-gold: linear-gradient(135deg, #e5b2ca 0%, #d491af 50%, #b36d8e 100%); }
-        body { background: radial-gradient(circle at center, #3c096c 0%, #1a0b2e 100%); color: white; min-height: 100vh; padding: 20px; font-family: sans-serif; }
-        .metal-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(229, 178, 202, 0.2); backdrop-filter: blur(10px); border-radius: 1rem; overflow: hidden; transition: 0.4s; }
-        .btn-rose-gold { background: var(--rose-gold); color: #3e1026; font-weight: 900; width: 100%; padding: 12px; border-radius: 99px; text-transform: uppercase; font-size: 11px; cursor: pointer; border: none; }
+        body {
+            background: radial-gradient(circle at center, #1e0b3d 0%, #020617 100%);
+            font-family: 'Inter', sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+        .gold-text {
+            background: linear-gradient(180deg, #f9e79b 0%, #d4af37 55%, #9a7b1e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .neon-glow {
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.35), 0 0 30px rgba(123, 44, 191, 0.45);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .star { color: #b45cff; text-shadow: 0 0 18px rgba(180, 92, 255, 0.8); }
     </style>
 </head>
-<body>
-    <header class="text-center my-12 flex flex-col items-center">
-        <h1 class="text-3xl md:text-5xl font-black italic uppercase mt-4 px-2 text-center" style="color: #e5b2ca; text-shadow: 3px 3px 0px #7b2cbf;">
-            ORGULLOSAMENTE ICÓNICA
-        </h1>
-        <p class="text-pink-200/40 tracking-[6px] text-[10px] uppercase mt-2">EDICIÓN ICÓNICA</p>
-    </header>
+<body class="min-h-screen flex flex-col">
 
-    <div id="status" class="text-center text-pink-200/50 italic text-sm mb-10">Conectando con la base de datos...</div>
+    <!-- NAVEGACIÓN -->
+    <nav class="w-full py-6 px-8 flex flex-wrap gap-4 justify-between items-center z-50">
+        <a href="/" class="font-black tracking-tighter text-2xl italic gold-text no-underline">ICÓNICA <span class="star not-italic">★</span></a>
+        <div class="flex items-center gap-3 md:gap-5 flex-wrap">
+            <a href="/#ganadora" class="text-xs uppercase tracking-[3px] font-bold text-white/70 hover:text-[#f7e08b] transition-all">Ganadora</a>
+            <a href="/#temporadas" class="text-xs uppercase tracking-[3px] font-bold text-white/70 hover:text-[#f7e08b] transition-all">Temporadas</a>
+            <a href="https://www.instagram.com/iconicadragvirtual/" target="_blank" class="text-xs uppercase tracking-[2px] font-bold border border-[#d4af37]/40 px-4 py-2 rounded-full hover:bg-[#d4af37] hover:text-[#1e0b3d] transition-all">Instagram</a>
+            <a href="https://www.youtube.com/@ICONICA" target="_blank" class="text-xs uppercase tracking-[2px] font-bold border border-[#d4af37]/40 px-4 py-2 rounded-full hover:bg-[#d4af37] hover:text-[#1e0b3d] transition-all">YouTube</a>
+        </div>
+    </nav>
 
-    <div id="grid-votos" class="grid grid-cols-2 md:grid-cols-6 gap-6 max-w-7xl mx-auto"></div>
+    <!-- RESULTADOS -->
+    <main class="flex-grow flex items-center justify-center px-6 py-12">
+        <div class="max-w-3xl w-full glass-panel rounded-[2rem] p-8 md:p-16 text-center">
+            <p class="text-xs uppercase tracking-[6px] text-[#b45cff] font-bold">Orgullosamente Icónica</p>
+            <h1 class="text-3xl md:text-5xl font-black italic uppercase tracking-tighter mt-4">
+                Resultados oficiales
+            </h1>
 
-    <script>
-        // CREDENCIALES
-        const SB_URL = 'https://ctptnedwysxmlpzxujel.supabase.co';
-        const SB_KEY = 'sb_publishable_R6IwBFND1vd9wD-9MoID0g_AcuYWoOB';
-        const client = supabase.createClient(SB_URL, SB_KEY);
+            <div class="text-6xl mt-10 mb-2">👑</div>
+            <p class="text-xs uppercase tracking-[6px] text-white/50 font-bold">La ganadora es</p>
+            <h2 class="text-5xl md:text-7xl font-black italic uppercase tracking-tighter gold-text neon-glow mt-3">Mayanbrí</h2>
 
-        async function cargar() {
-            try {
-                const { data, error } = await client.from('contendientes').select('*').eq('active', true).order('id');
-                
-                if (error) throw error;
-                if (!data || data.length === 0) {
-                    document.getElementById('status').innerText = "La tabla está vacía. Verifica tus datos en Supabase.";
-                    return;
-                }
+            <p class="text-base md:text-lg text-purple-100/80 leading-relaxed mt-8 max-w-xl mx-auto">
+                La votación cerró y la corona tiene dueña. Gracias a todas las personas que votaron, compartieron y apoyaron a las Icónicas durante toda la temporada: ustedes hicieron esta edición inolvidable.
+            </p>
 
-                document.getElementById('status').style.display = 'none';
-                const grid = document.getElementById('grid-votos');
-                grid.innerHTML = data.map(p => `
-                    <div class="metal-card">
-                        <img src="${p.foto_url}" class="w-full h-48 object-cover">
-                        <div class="p-4 text-center">
-                            <h3 class="font-bold text-xs uppercase mb-3 text-white">${p.nombre}</h3>
-                            <button class="btn-rose-gold" onclick="votar(${p.id})">VOTAR</button>
-                            <p class="text-[9px] mt-2 text-pink-200/40 font-bold">PUNTOS: ${p.votos_totales || 0}</p>
-                        </div>
-                    </div>
-                `).join('');
-            } catch (err) {
-                document.getElementById('status').innerText = "Error de conexión: Verifica tus llaves y la tabla en Supabase.";
-                console.error(err);
-            }
-        }
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <a href="https://www.instagram.com/mayanbri/" target="_blank" class="inline-block bg-gradient-to-b from-[#a855f7] to-[#7c3aed] text-white font-black text-sm px-8 py-4 rounded-full hover:scale-105 transition-transform uppercase tracking-widest">
+                    Síguela en Instagram
+                </a>
+                <a href="https://www.youtube.com/@ICONICA" target="_blank" class="inline-block bg-gradient-to-b from-[#f7e08b] to-[#d4af37] text-[#241a02] font-black text-sm px-8 py-4 rounded-full shadow-[0_0_30px_rgba(212,175,55,0.35)] hover:scale-105 transition-transform uppercase tracking-widest">
+                    Revive la Gran Final
+                </a>
+            </div>
 
-       async function votar(id) {
-            try {
-                let usuarioIp = "";
-                let esVPN = false;
+            <div class="mt-10">
+                <a href="/" class="text-sm font-bold text-[#c99aff]">← Volver al inicio</a>
+            </div>
+        </div>
+    </main>
 
-                // 1. Obtener la IP con el servicio más estable (Casi nunca es bloqueado)
-                try {
-                    const ipResponse = await fetch('https://api.ipify.org?format=json');
-                    if (!ipResponse.ok) throw new Error();
-                    const ipData = await ipResponse.json();
-                    usuarioIp = ipData.ip;
-                } catch (err) {
-                    // Si el navegador es extremadamente estricto, pedimos amablemente que bajen sus escudos
-                    throw new Error("Tu navegador está bloqueando la validación. Por favor, desactiva tu AdBlocker o navega en modo normal/público para votar.");
-                }
+    <!-- FOOTER -->
+    <footer class="py-10 text-center border-t border-white/5">
+        <p class="text-xs uppercase tracking-[3px] mb-4">
+            <a href="https://www.instagram.com/iconicadragvirtual/" target="_blank" class="text-white/60 hover:text-[#f7e08b]">Instagram</a>
+            <span class="text-white/20"> · </span>
+            <a href="https://www.youtube.com/@ICONICA" target="_blank" class="text-white/60 hover:text-[#f7e08b]">YouTube</a>
+            <span class="text-white/20"> · </span>
+            <a href="https://www.facebook.com/iconicadragvirtual" target="_blank" class="text-white/60 hover:text-[#f7e08b]">Facebook</a>
+            <span class="text-white/20"> · </span>
+            <a href="https://wa.me/525514744431" target="_blank" class="text-white/60 hover:text-[#f7e08b]">WhatsApp</a>
+        </p>
+        <p class="text-[10px] md:text-xs text-white/40 uppercase tracking-[4px]">
+            🔹 Icónica Drag Virtual. Todos los derechos reservados.
+        </p>
+        <p class="text-[9px] text-purple-200/20 uppercase tracking-[2px] mt-2">
+            México • 2026
+        </p>
+    </footer>
 
-                // 2. Intentar detectar VPN de forma silenciosa
-                try {
-                    // Consultamos la IP específica. Si el navegador bloquea esto, el código sigue vivo.
-                    const vpnResponse = await fetch(`https://proxycheck.io/v2/${usuarioIp}?vpn=1`);
-                    if (vpnResponse.ok) {
-                        const vpnData = await vpnResponse.json();
-                        if (vpnData[usuarioIp] && vpnData[usuarioIp].proxy === "yes") {
-                            esVPN = true;
-                        }
-                    }
-                } catch (err) {
-                    console.warn("Filtro VPN bloqueado por el navegador local, se usará validación pura por IP.");
-                }
-
-                // 3. Detener si es 100% seguro que es una VPN
-                if (esVPN) {
-                    alert("⚠️ Voto denegado: Hemos detectado el uso de una VPN o Proxy. Por favor, desactívala y usa tu red local para votar de forma justa.");
-                    return; 
-                }
-
-                // 4. Llamar a Supabase para registrar el voto con esa IP
-                const { data: resultado, error } = await client.rpc('realizar_voto_ip', { 
-                    row_id: id, 
-                    user_ip: usuarioIp 
-                });
-
-                if (error) throw error;
-
-                // 5. Evaluar la respuesta de la base de datos
-                if (resultado === 'DUPLICADO') {
-                    alert("Ya se registró una votación desde esta red el día de hoy. ¡Vuelve mañana!");
-                } else if (resultado === 'OK') {
-                    alert("¡Tu voto ha sido registrado con éxito!");
-                    cargar(); // Recargar para mostrar los nuevos puntos
-                }
-
-            } catch (err) {
-                console.error("Detalle del error:", err);
-                alert("Error técnico: " + err.message);
-            }
-        }
-
-        cargar();
-    </script>
 </body>
 </html>
