@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.iconicadragvirtual.com.mx/sitemap.xml
